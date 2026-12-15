@@ -213,7 +213,11 @@ html.works-open::-webkit-scrollbar { display:none; }
 .plus-down { transform-box:view-box; transform-origin:50% 50%; transition:transform .45s var(--ease); }
 .banner.open .plus-down { transform:scaleY(0); }
 /* Tablet and desktop: smaller icon and plus, tighter gap, so the longest heading stays on one line */
-@media (min-width:768px) { .banner-toggle { gap:12px; white-space:nowrap; } .banner-ring, .banner-plus { width:44px; } }
+@media (min-width:768px) { .banner-ring, .banner-plus { width:44px; } .banner-toggle { gap:12px; } }
+/* One line only where the column is wide enough (not in the narrow two-column band, 801-879px) */
+@media (min-width:768px) and (max-width:800px), (min-width:880px) { .banner-toggle { white-space:nowrap; } }
+/* Phones: slightly smaller icon and plus so the heading has room and never touches them */
+@media (max-width:767px) { .banner-toggle { gap:12px; } .banner-ring, .banner-plus { width:40px; } }
 /* Opening animates the panel's height from 0 to its content */
 .banner-panel { display:grid; grid-template-rows:0fr; transition:grid-template-rows .6s var(--ease); }
 .banner.open .banner-panel { grid-template-rows:1fr; }
