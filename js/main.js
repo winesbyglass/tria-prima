@@ -1336,6 +1336,17 @@ document.querySelectorAll('[data-copy]').forEach(link => {
     }).catch(() => { location.href = link.href; });
   });
 });
+// ---------- Contact: "More about ..." opens and closes the full bio ----------
+document.querySelectorAll('.founder-more').forEach(button => {
+  const panel = document.getElementById(button.getAttribute('aria-controls'));
+  const sign = button.querySelector('span');
+  button.addEventListener('click', () => {
+    const open = button.getAttribute('aria-expanded') !== 'true';
+    button.setAttribute('aria-expanded', String(open));
+    panel.hidden = !open;
+    sign.textContent = open ? '\u2212' : '+';
+  });
+});
 // ---------- Text colour follows the picture behind it ----------
 // The picture is drawn "object-fit: cover" into a tiny canvas; each text block's area is
 // averaged and gets .ink-dark (black text) when the picture there is light.
