@@ -1315,16 +1315,7 @@ splitToggle.addEventListener('click', () => {
 // ---------- Work with us: two banners that open in place ----------
 // Clicking a banner opens its text underneath; clicking it again closes it. One open at a time.
 const bannerToggles = [...document.querySelectorAll('.banner-toggle')];
-// Each banner carries a small, slowly turning ring of words at its right ("click to open", then
-// "click to close") around a plus that turns into a minus: a quiet hint that it opens.
-bannerToggles.forEach((toggle, k) => {
-  const ring = `ring${k}`;
-  toggle.insertAdjacentHTML('beforeend', `<span class="banner-ring" aria-hidden="true"><svg viewBox="0 0 100 100">
-    <defs><path id="${ring}" d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0"/></defs>
-    <g class="ring-words"><text class="ring-open"><textPath href="#${ring}">click to open · click to open · click to open ·</textPath></text>
-    <text class="ring-close"><textPath href="#${ring}">click to close · click to close · click to close ·</textPath></text></g>
-    <path class="ring-mark ring-across" d="M41 50h18"/><path class="ring-mark ring-down" d="M50 41v18"/></svg></span>`);
-});
+// Each banner carries a white line icon at its right (drawn in index.html).
 function openBanner(n) {
   bannerToggles.forEach((toggle, k) => {
     const open = k === n;
