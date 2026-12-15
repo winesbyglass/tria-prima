@@ -166,10 +166,10 @@ let worksReturnScroll = null;   // (unused: Works always opens on its first work
 
 function routeTitle(route) {
   const work = workOfRoute(route);
-  if (work) return `TRIA PRIMA — ${work.title}`;
-  if (route === 'home') return 'TRIA PRIMA — Film & Media';
+  if (work) return `Tria Prima — ${work.title}`;
+  if (route === 'home') return 'Tria Prima — Film & Media';
   const label = pageLabel(route);
-  return `TRIA PRIMA — ${label[0].toUpperCase() + label.slice(1)}`;
+  return `Tria Prima — ${label[0].toUpperCase() + label.slice(1)}`;
 }
 
 function routeFromHash() {
