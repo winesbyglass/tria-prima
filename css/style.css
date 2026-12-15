@@ -483,7 +483,8 @@ html.lightbox-open { overflow:hidden; }
   .phone-break { display:inline; }
   .headshot { width:min(72%,300px); }
   .founder-name { white-space:normal; }
-  .process-layout { grid-template-columns:minmax(0,1fr); gap:44px; }
+  .process-page { padding-top:56px; }
+  .process-layout { grid-template-columns:minmax(0,1fr); gap:44px; margin-top:22px; }
   .process-item { grid-template-columns:1fr; gap:8px; }
   .process-item .process-text { grid-column:1; grid-row:auto; }
 
