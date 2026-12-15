@@ -240,27 +240,33 @@ html.works-open::-webkit-scrollbar { display:none; }
 .contact-location { margin:0 0 12px; font:clamp(16px,min(1.4vw,2.6vh),22px) var(--font); letter-spacing:.06em; text-transform:uppercase; }
 .contact-general { margin:0 0 18px; font-size:13px; line-height:1.6; color:rgba(255,255,255,.7); }
 .contact-general a { color:#fff; text-underline-offset:4px; }
-.socials { display:flex; gap:24px; }
-.socials a { color:#fff; font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; text-decoration:underline; text-underline-offset:5px; transition:color .3s ease; }
+.contact-email { margin:0 0 18px; font:clamp(14px,min(1.1vw,2vh),18px)/1.55 var(--font); }
+.contact-email a { color:#fff; text-underline-offset:4px; }
+.copy-note { margin-left:12px; font-size:12px; letter-spacing:.08em; color:rgb(191,136,96); }
+.contact-address { margin:0 0 22px; font:normal clamp(14px,min(1.1vw,2vh),18px)/1.55 var(--font); color:rgba(255,255,255,.88); }
+.socials { display:flex; gap:24px; margin:0; }
+.socials a, .socials span { color:#fff; font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; text-decoration:underline; text-underline-offset:5px; transition:color .3s ease; }
 .socials a:hover, .socials a:focus-visible { color:rgb(191,136,96); }
 
 /* The founders are the 2nd and 3rd columns */
 .founders { display:contents; }
 /* Photo + details form one block (as wide as the photo, or the one-line name if wider);
    only the block opens the work photo. The photo takes the column width, capped so the page fits one screen. */
-.founder { display:flex; flex-direction:column; align-items:center; justify-self:center; width:max-content; max-width:100%; cursor:pointer; }
+.founder { display:flex; flex-direction:column; align-items:flex-start; width:100%; }
 /* Headshots are always on show (4:5, half-length); the placeholder holds initials until a photo is dropped in */
-.headshot { width:min(calc((100vw - 2 * var(--pad) - 2 * var(--gap)) / 3.15 * .8), calc((100svh - 330px) * .8 * .8)); aspect-ratio:4/5; border:0; padding:0; border-radius:10px; overflow:hidden; cursor:pointer; color:#fff;
+.headshot { width:min(calc((100vw - 2 * var(--pad) - 2 * var(--gap)) / 3.15 * .8), calc((100svh - 330px) * .8 * .8)); aspect-ratio:4/5; border:0; padding:0; border-radius:10px; overflow:hidden; color:#fff;
   display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; background:linear-gradient(160deg,#2b2b2b,#141414); }
 /* The headshot itself stays still on hover; hovering only brings up the work photo */
 .headshot img { width:100%; height:100%; object-fit:cover; display:block; }
 .headshot-initials { font:clamp(34px,3.4vw,52px) var(--font); letter-spacing:.12em; color:rgba(255,255,255,.35); }
 .headshot-label { font-size:10px; font-weight:700; letter-spacing:.3em; color:rgba(255,255,255,.3); }
-.founder-info { align-self:stretch; padding-top:18px; text-align:center; }
+.founder-info { align-self:stretch; padding-top:18px; text-align:left; }
 /* The details use one format and size on the page and over the full-screen photo, so they never move */
 .founder-name { margin:0; font:400 clamp(18px,1.75vw,28px)/1.05 var(--font); letter-spacing:.02em; text-transform:uppercase; white-space:nowrap; }
 /* A line break used on phones only */
 .phone-break { display:none; }
+.founder-bio { margin:14px 0 0; font-size:clamp(13px,min(1vw,1.9vh),16px); line-height:1.6; color:rgba(255,255,255,.75); }
+.founder-bio:first-of-type { margin-top:12px; }
 .founder-role { margin:10px 0 6px; font-size:11px; font-weight:700; letter-spacing:.1em; line-height:1.5; text-transform:uppercase; color:rgba(255,255,255,.5); }
 .founder-link { display:block; color:#fff; font-size:10px; font-weight:700; letter-spacing:.06em; line-height:1.7; text-transform:uppercase; text-decoration:none; transition:color .3s ease; }
 .founder-link:hover, .founder-link:focus-visible { color:rgb(191,136,96); }
@@ -270,22 +276,6 @@ html.works-open::-webkit-scrollbar { display:none; }
   .contact-page { min-height:100svh; padding-bottom:clamp(24px,4vh,48px); }
 }
 
-/* Full-screen work photo behind the page while the mouse is on a founder's block (tap on
-   touch), as on accordion.net.au/contact: .4s fades; the rest of the page fades out in place and that
-   founder's details stay where they are, over the photo */
-.contact-page { position:relative; --fade:cubic-bezier(.51,0,.08,1); }
-.contact-page > :not(.founder-backdrop):not(.site-bar) { position:relative; z-index:1; }
-.founder-backdrop { position:absolute; inset:0; z-index:0; overflow:hidden; pointer-events:none; }
-.founder-photo { position:absolute; inset:0; background:#111 center/cover no-repeat; opacity:0; scale:1.03; transition:opacity .4s var(--fade),scale .4s var(--fade); }
-.founder-photo.on { opacity:1; scale:1; }
-.founder-photo.placeholder { background:linear-gradient(160deg,#2b2b2b,#111); }
-.founder-photo.placeholder::after { content:attr(data-label); position:absolute; top:50%; left:0; right:0; transform:translateY(-50%); text-align:center; font-size:11px; font-weight:700; letter-spacing:.3em; text-transform:uppercase; color:rgba(255,255,255,.3); }
-.contact-top, .founder, .headshot { transition:opacity .4s var(--fade),visibility .4s; }
-.contact-page.founder-on .contact-top { opacity:0; visibility:hidden; }
-.contact-page.founder-on .founder:not(.on) { opacity:0; }
-.contact-page.founder-on .founder.on .headshot { opacity:0; }
-.founder-info { transition:text-shadow .4s ease; }
-.founder.on .founder-info { text-shadow:0 1px 5px rgba(0,0,0,.65); }
 /* ---------- Project page (#work/<slug>) ----------
    Black page; title / director / year fixed at the top centre; the film framed with wide
    margins; a row of pictures, one open and the others folded into strips; then the write-up
@@ -454,8 +444,7 @@ html.lightbox-open { overflow:hidden; }
   /* Phones: the three columns stack: the company details, then each founder (photo + details) */
   .contact-page { padding-top:56px; }
   .contact-layout { grid-template-columns:minmax(0,1fr); gap:56px; margin-top:22px; }
-  .founder { width:100%; justify-self:stretch; cursor:default; }
-  .headshot { cursor:default; }
+  .founder { width:100%; }
   .phone-break { display:inline; }
   .headshot { width:min(72%,300px); }
   .founder-name { white-space:normal; }

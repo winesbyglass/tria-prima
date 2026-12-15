@@ -144,9 +144,6 @@ function revealPage(target) {
   }
   // Work with us always opens with both banners closed.
   if (target === 'work-with-us') openBanner(-1);
-  // Contact never opens straight onto a founder's photo; other pages never show one.
-  if (target === 'contact') armFounders();
-  else if (founderOn >= 0) closeFounder();
   // The home page always opens on Motion (the film), whatever was showing before.
   if (target === 'home') resetToFilm();
   // On the home page only one of film / slideshow runs, depending on the page-turn state.
@@ -230,7 +227,6 @@ function letterboxWipe(route, onCovered, onDone) {
 window.addEventListener('popstate', () => {
   if (!filmModal.hidden) closeModal();
   if (!lightbox.hidden) closeLightbox();
-  if (founderOn >= 0) closeFounder();
   navigate(routeFromHash(), null, true);
 });
 
@@ -1326,76 +1322,20 @@ function openBanner(n) {
 bannerToggles.forEach((toggle, k) => {
   toggle.addEventListener('click', () => openBanner(toggle.getAttribute('aria-expanded') === 'true' ? -1 : k));
 });
-// ---------- Contact: founder work photos, full screen ----------
-// As on accordion.net.au/contact: while the mouse is over a founder's block (headshot + contact
-// details) their work photo fades in across the whole screen behind the page (.4s); the rest of
-// the page fades away and that founder's details stay exactly where they are, so their links can
-// be used. Leaving the block fades everything back. Nothing covers the page, so the menu always
-// works. Without a mouse (touch), a tap opens it and a tap anywhere else closes it.
-const founderCards = [...document.querySelectorAll('.founder')];
-const contactPage = document.getElementById('contact');
-const founderBackdrop = el('div', 'founder-backdrop');
-founderBackdrop.setAttribute('aria-hidden', 'true');
-const founderPhotos = founderCards.map(card => {
-  const photo = el('div', 'founder-photo');
-  const work = card.dataset.work;
-  if (work) photo.style.backgroundImage = `url("${work}")`;
-  else {
-    photo.classList.add('placeholder');
-    photo.dataset.label = 'Work photo';
-  }
-  founderBackdrop.append(photo);
-  return photo;
-});
-contactPage.prepend(founderBackdrop);
-
-let founderOn = -1;     // founder whose photo is showing (-1: none)
-let founderSkip = -1;   // block the page appeared under: it waits for the mouse to leave first
-let lastPointer = null; // last mouse position, to know what the page appears under
-
-function showFounder(k) {
-  // Phones: no full-screen work photo.
-  if (k >= 0 && window.matchMedia('(max-width: 800px)').matches) return;
-  founderOn = k;
-  contactPage.classList.toggle('founder-on', k >= 0);
-  founderCards.forEach((card, n) => card.classList.toggle('on', n === k));
-  founderPhotos.forEach((photo, n) => photo.classList.toggle('on', n === k));
-}
-const closeFounder = () => showFounder(-1);
-
-window.addEventListener('pointermove', event => {
-  if (event.pointerType === 'mouse') lastPointer = { x: event.clientX, y: event.clientY };
-}, { passive: true });
-
-// The Contact page appearing under a resting mouse is not "entering" a block.
-function armFounders() {
-  closeFounder();
-  const under = lastPointer && document.elementFromPoint(lastPointer.x, lastPointer.y);
-  const card = under && under.closest('.founder');
-  founderSkip = card ? founderCards.indexOf(card) : -1;
-}
-
-founderCards.forEach((card, k) => {
-  card.addEventListener('pointerenter', event => {
-    if (event.pointerType === 'mouse' && founderSkip !== k) showFounder(k);
-  });
-  card.addEventListener('pointerleave', event => {
-    if (event.pointerType !== 'mouse') return;
-    if (founderSkip === k) founderSkip = -1;
-    if (founderOn === k) closeFounder();
-  });
-  // Touch: a tap opens (links inside still work).
-  card.addEventListener('pointerup', event => {
-    if (event.pointerType === 'mouse' || event.target.closest('a')) return;
-    showFounder(k);
+// ---------- Contact: clicking the email copies it ----------
+// The mailto link stays for browsers that cannot copy; a short "Copied" note confirms the copy.
+document.querySelectorAll('[data-copy]').forEach(link => {
+  link.addEventListener('click', event => {
+    if (!navigator.clipboard) return;
+    event.preventDefault();
+    const note = link.parentElement.querySelector('.copy-note');
+    navigator.clipboard.writeText(link.dataset.copy).then(() => {
+      note.textContent = 'Copied';
+      clearTimeout(note.timer);
+      note.timer = setTimeout(() => { note.textContent = ''; }, 2000);
+    }).catch(() => { location.href = link.href; });
   });
 });
-// Touch: a tap outside the open founder's block closes it.
-document.addEventListener('pointerup', event => {
-  if (event.pointerType === 'mouse' || founderOn < 0) return;
-  if (!founderCards[founderOn].contains(event.target)) closeFounder();
-});
-document.addEventListener('keydown', event => { if (founderOn >= 0 && event.key === 'Escape') closeFounder(); });
 // ---------- Text colour follows the picture behind it ----------
 // The picture is drawn "object-fit: cover" into a tiny canvas; each text block's area is
 // averaged and gets .ink-dark (black text) when the picture there is light.
