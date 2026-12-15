@@ -255,6 +255,7 @@ html.works-open::-webkit-scrollbar { display:none; }
 .contact-social span { display:block; }
 .contact-social-name { color:#fff; font-size:13px; font-weight:700; letter-spacing:.08em; }
 .contact-social-note { margin-top:4px; font-size:13px; line-height:1.5; color:rgba(255,255,255,.6); }
+.arrow-icon { width:.75em; height:.75em; vertical-align:-.04em; flex:none; }
 .contact-divider { align-self:stretch; background:rgba(255,255,255,.25); }
 .contact-subhead { margin:0; font:800 clamp(26px,min(2.6vw,5vh),48px)/1 var(--font); letter-spacing:-.02em; text-transform:uppercase; }
 .contact-email { margin:0 0 18px; font:clamp(14px,min(1.1vw,2vh),18px)/1.55 var(--font); }
