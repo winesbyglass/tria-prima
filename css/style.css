@@ -473,6 +473,11 @@ html.lightbox-open { overflow:hidden; }
   .contact-page { padding-top:56px; }
   .contact-layout { grid-template-columns:minmax(0,1fr); gap:56px; margin-top:22px; }
   .contact-divider { display:none; }
+  /* Phones: intro and email, then the founders, then the address block (CSS order; the HTML order is unchanged) */
+  .contact-layout { display:flex; flex-direction:column; gap:0; }
+  .contact-top, .contact-about { display:contents; }
+  .contact-right { order:1; margin-top:56px; }
+  .contact-place-block { order:2; margin-top:56px; }
   .founders { grid-template-columns:minmax(0,1fr); gap:44px; }
   .founder { width:100%; }
   .phone-break { display:inline; }
