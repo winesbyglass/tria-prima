@@ -193,7 +193,9 @@ html.works-open::-webkit-scrollbar { display:none; }
 .process-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.25fr); gap:clamp(36px,6vw,110px); margin-top:clamp(40px,8vh,100px); align-items:start; }
 .process-heading { margin:0 0 clamp(18px,3vh,32px); font:800 clamp(40px,min(4.6vw,8.5vh),88px)/.92 var(--font); letter-spacing:-.02em; text-transform:uppercase; }
 .process-about { max-width:46em; margin:0; font-size:clamp(15px,min(1.2vw,2.2vh),19px); line-height:1.6; color:rgba(255,255,255,.85); }
-.process-about + .process-about { margin-top:1.6em; }
+.process-about + .process-about { margin-top:.8em; padding-top:.8em; border-top:1px solid rgba(255,255,255,.25); color:rgba(255,255,255,.7); }
+/* The first line of the intro is a lead: about 1.4x the body size, full white */
+.process-lead .process-about:first-of-type { font-size:clamp(21px,min(1.68vw,3.08vh),26.6px); line-height:1.4; color:#fff; }
 
 /* The banners sit centred against the left column */
 .banners { margin-top:0; align-self:center; }
